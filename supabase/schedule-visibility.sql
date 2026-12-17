@@ -5,8 +5,9 @@ begin;
 
 -- Preserve the reviewed Auth signup trigger, not a name-only SECURITY DEFINER allowlist.
 -- Only CRLF and surrounding whitespace are normalized. Any body edit requires review.
--- Also accept the exact 2026-12-17 backup body SHA256: executable tokens match the
--- reviewed export; only comments/whitespace differ. No dump/function body is copied.
+-- Exact reviewed hashes only. The live metadata export reproduces 44c72a6c...
+-- after CRLF-to-LF normalization; the earlier 9fbf54c8... used trimmed CRLF.
+-- A hash also avoids SQL-editor/check-out line endings changing the expected literal.
 do $review$
 declare f record;
 begin
@@ -24,7 +25,10 @@ begin
     case when new.email = 'umeta-t@murakigumi.co.jp' then true else false end
   );
   return new;
-end;$expected$) and encode(sha256(convert_to(btrim(replace(f.prosrc, E'\r\n', E'\n'), E' \t\n\r'), 'UTF8')), 'hex') <> '9fbf54c8c8dfad0cbc02668b47fd7cd91eeefb89b3277100d0ea2235e0a38d28') then
+end;$expected$) and encode(sha256(convert_to(btrim(replace(f.prosrc, E'\r\n', E'\n'), E' \t\n\r'), 'UTF8')), 'hex') not in (
+       '9fbf54c8c8dfad0cbc02668b47fd7cd91eeefb89b3277100d0ea2235e0a38d28',
+       '44c72a6cd883c51a85197548195ebd93c174d6dcbf30f14f8fb84a9fc00918b2'
+     )) then
    raise exception 'Review changed signup function: public.handle_new_user()';
   end if;
   if (select count(*) from pg_trigger where tgfoid=f.oid and not tgisinternal) <> 1

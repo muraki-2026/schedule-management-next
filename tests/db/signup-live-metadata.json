@@ -1,0 +1,9 @@
+{
+  "function_name": "handle_new_user()",
+  "language": "plpgsql",
+  "security_definer": "true",
+  "settings": "null",
+  "return_type": "trigger",
+  "function_body": "\r\nbegin\r\n  insert into public.profiles (id, email, is_admin)\r\n  values (\r\n    new.id, \r\n    new.email,\r\n    -- ⚠️【重要】管理者にしたいメールアドレスをここで指定\r\n    case when new.email = 'umeta-t@murakigumi.co.jp' then true else false end\r\n  );\r\n  return new;\r\nend;\r\n",
+  "body_sha256": "44c72a6cd883c51a85197548195ebd93c174d6dcbf30f14f8fb84a9fc00918b2"
+}

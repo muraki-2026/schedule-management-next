@@ -29,6 +29,32 @@ try {
  for(const g of rows('grants'))await sql(`grant ${g.privilege_type} on ${g.table_schema}.${quote(g.table_name)} to ${g.grantee}`);
  for(const p of rows('policies'))await sql(`create policy ${quote(p.policyname)} on public.${quote(p.tablename)} for ${p.cmd} to ${p.roles.join(',')}${p.qual?' using ('+p.qual+')':''}${p.with_check?' with check ('+p.with_check+')':''}`);
  const migration=fs.readFileSync(new URL('../../supabase/schedule-visibility.sql',import.meta.url),'utf8');
+ // Exact multiline UTF-8 CSV body from the live metadata export; CRLF preserved.
+ const live=JSON.parse(fs.readFileSync(new URL('./signup-live-metadata.json',import.meta.url),'utf8'));
+ assert.deepEqual([live.function_name,live.language,live.security_definer,live.settings,live.return_type],['handle_new_user()','plpgsql','true','null','trigger']);checks++;
+ const liveSignup=body=>'create or replace function public.handle_new_user() returns trigger language plpgsql security definer as $live$'+body+'$live$';
+ const expected=migration.match(/\$expected\$([\s\S]*?)\$expected\$ \|\| E' \\n' \|\| \$expected\$([\s\S]*?)\$expected\$/);
+ const normalize=body=>body.replaceAll('\r\n','\n').replace(/^[ \t\n\r]+|[ \t\n\r]+$/g,'');
+ assert.equal(normalize(live.function_body),normalize(expected[1]+' \n'+expected[2]));checks++;
+ const digest=await db.query("select encode(sha256(convert_to(btrim(replace($1, E'\\r\\n', E'\\n'), E' \\t\\n\\r'), 'UTF8')), 'hex') hash",[live.function_body]);
+ assert.equal(digest.rows[0].hash,live.body_sha256);checks++;
+ assert.equal(live.body_sha256,'44c72a6cd883c51a85197548195ebd93c174d6dcbf30f14f8fb84a9fc00918b2');checks++;
+ // SQL-editor CRLF conversion previously changed the expected literal.
+ const gate=migration.slice(0,migration.indexOf('end $review$;')+'end $review$;'.length);
+ for(const newline of ['\n','\r\n']){
+  await sql(liveSignup(live.function_body));
+  await sql(gate.replaceAll('\r\n','\n').replaceAll('\n',newline));
+  await sql('rollback');checks++;
+ }
+ for(const change of [
+  liveSignup(live.function_body.replace("new.email = 'umeta-t@murakigumi.co.jp'","new.email <> 'umeta-t@murakigumi.co.jp'")),
+  liveSignup(live.function_body)+'; alter function public.handle_new_user() set search_path = public',
+  liveSignup(live.function_body)+'; alter function public.handle_new_user() security invoker'
+ ]){
+  await sql(signup);await sql('alter function public.handle_new_user() reset all');await sql(change);
+  await denied(migration,/Review changed signup function/);await sql('rollback');
+ }
+ await sql(signup);await sql('alter function public.handle_new_user() reset all');
  // Same name with a changed body must NOT pass; transaction rolls back all migration DDL.
  await sql("create or replace function public.handle_new_user() returns trigger language plpgsql security definer as $$begin return new; end$$");
  await denied(migration,/Review changed signup function/);await sql('rollback');
@@ -40,7 +66,8 @@ try {
  await sql('create function public.unreviewed_rpc() returns boolean language sql security definer as $$select true$$');
  await denied(migration,/Review unexpected SECURITY DEFINER: unreviewed_rpc/);await sql('rollback');
  await sql('drop function public.unreviewed_rpc()'); // test-only adversarial fixture
- await sql(migration);
+ await sql(liveSignup(live.function_body));
+ await sql(migration.replaceAll('\r\n','\n').replaceAll('\n','\r\n'));
  await sql(fs.readFileSync(new URL('../../supabase/schedule-notification-logging.sql',import.meta.url),'utf8'));
  await sql(migration); // rerun remains safe after restricted logging functions exist
  // A non-owner Auth-like role can still fire the pre-existing trigger without RPC EXECUTE.
