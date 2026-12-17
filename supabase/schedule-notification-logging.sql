@@ -1,3 +1,6 @@
+-- BLOCKED: custom JWT provisioning is NOT verified for this Supabase project.
+-- Do not apply/enable notifications until a supported credential architecture is chosen.
+-- See docs/visibility-final-review-ja.md; this SQL creates NO JWT/API key.
 -- Apply after schedule-visibility.sql, before enabling the new notification API.
 -- Server credential must be a short-lived JWT with role=schedule_log_writer,
 -- issued by the authorized project operator. NEVER use anon/authenticated/service_role.

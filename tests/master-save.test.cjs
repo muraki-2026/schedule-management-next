@@ -1,0 +1,13 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript');
+const exportsObject={};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/master-save.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:exportsObject});
+const {masterSavePlan:plan,masterSaveError:error}=exportsObject;
+const id='12345678-1234-1234-1234-123456789abc';
+test('new profile inserts submitted Auth UID and does not mutate input',()=>{const values={id,name:'Test',department_id:''};const p=plan('user',values);assert.equal(p.operation,'insert');assert.equal(p.data.id,id);assert.equal(p.data.department_id,null);assert.equal(values.department_id,'');});
+test('edit identity determines update; cannot change user identity',()=>{const p=plan('user',{id,name:'Test'},id);assert.equal(p.operation,'update');assert.equal(p.editId,id);assert.equal('id' in p.data,false);assert.throws(()=>plan('user',{id:'aaaaaaaa-1234-1234-1234-123456789abc'},id));});
+test('missing and invalid Auth UID rejected',()=>{for(const id of ['', 'not-a-uuid'])assert.throws(()=>plan('user',{id}));});
+test('non-user insertion ignores submitted id; edit uses component identity',()=>{assert.equal(plan('department',{id:'forged'}).operation,'insert');assert.equal('id' in plan('department',{id:'forged'}).data,false);assert.equal(plan('department',{id:'forged'},id).editId,id);});
+test('empty/multiple results and DB failures never signal success',()=>{for(const data of [null,[],[{},{}]])assert.ok(error({data,error:null}));for(const code of ['23505','23503','42501'])assert.ok(error({data:null,error:{code,message:'denied'}}));assert.equal(error({data:[{id}],error:null}),null);});
+test('UI has one user id input, immutable on edit; save requests returning rows',()=>{const page=fs.readFileSync('src/app/page.tsx','utf8');assert.equal((page.match(/name="id"/g)||[]).length,1);assert.ok(page.includes('readOnly={Boolean(d.id)}'));assert.ok(page.includes('<MasterModal errorMessage={message}'));assert.ok(page.includes('<div role="alert" className="text-red-700">{errorMessage}</div>'));assert.ok(page.includes('masterSavePlan(kind, data, masterEdit.data?.id)'));assert.ok(page.includes(".eq('id', plan.editId).select('id')"));assert.ok(page.includes(".insert(plan.data).select('id')"));});
