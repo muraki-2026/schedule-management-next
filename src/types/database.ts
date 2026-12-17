@@ -14,6 +14,9 @@ export type UserProfile = {
 };
 
 export type Schedule = {
+  visibility: import('../lib/visibility').Visibility;
+  email_recipient_id?: string | null;
+  email_group_id?: string | null;
   id: string;
   title: string;
   schedule_date: string;
