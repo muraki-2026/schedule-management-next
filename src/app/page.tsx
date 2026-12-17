@@ -144,10 +144,11 @@ export default function Home() {
     try {
       const res = await fetch('/api/send-schedule-email', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + data.session.access_token }, body: JSON.stringify({ scheduleId }) });
       const json = await res.json();
-      if (!res.ok) { setMessage('メール送信APIエラー: ' + json.error); return; }
-      const results = json.results as { ok: boolean }[];
-      setMessage('メール送信結果: 成功 ' + results.filter(r => r.ok).length + '件 / 失敗 ' + results.filter(r => !r.ok).length + '件');
-    } catch { setMessage('メール送信に失敗しました。予定は保存済みです。'); }
+      const results = (json.results || []) as { ok: boolean; delivery: string; logSaved: boolean }[];
+      const summary = 'メール送信結果: 受付成功 ' + results.filter(r => r.delivery === 'sent').length + '件 / 拒否 ' + results.filter(r => r.delivery === 'error').length + '件 / 結果不明 ' + results.filter(r => r.delivery === 'unknown').length + '件 / 中止 ' + results.filter(r => r.delivery === 'cancelled').length + '件';
+      const warning = results.some(r => !r.logSaved) ? '【履歴更新失敗】再送せず管理者に確認してください。' : '';
+      setMessage(summary + '。' + warning + (!res.ok ? ' API: ' + json.error : ''));
+    } catch { setMessage('通知結果を確認できません。予定は保存済みです。送信済みの可能性があるため、再送せず管理者に確認してください。'); }
   }
   async function toggleMembership(userId: string, category: Membership['category'], checked: boolean) {
     if (!supabase || !isAdmin) return;

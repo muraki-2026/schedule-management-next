@@ -1,6 +1,11 @@
 -- Apply LAST, in a maintenance window. Never rerun legacy policy scripts afterwards.
 begin;
 alter table public.schedules add column if not exists visibility text not null default 'public' check (visibility in ('public','soumu','executives','private'));
+-- Existing columns are not validated by ADD COLUMN IF NOT EXISTS: enforce invariants too.
+alter table public.schedules alter column visibility set default 'public';
+alter table public.schedules alter column visibility set not null;
+alter table public.schedules drop constraint if exists schedule_visibility_allowed;
+alter table public.schedules add constraint schedule_visibility_allowed check (visibility in ('public','soumu','executives','private'));
 alter table public.schedules add column if not exists email_recipient_id uuid references public.email_recipients(id) on delete set null;
 alter table public.schedules add column if not exists email_group_id uuid references public.email_groups(id) on delete set null;
 alter table public.schedules add column if not exists notification_changed text[] not null default '{}';
@@ -69,6 +74,7 @@ returns table(id uuid,name text,email text) language sql stable security definer
  select distinct r.id,r.name,r.email from public.schedules s join public.email_recipients r on r.active and
  (r.id=s.email_recipient_id or exists(select 1 from public.email_groups g join public.email_group_members gm on gm.group_id=g.id where g.id=s.email_group_id and g.active and gm.recipient_id=r.id))
  where s.id=schedule_uuid and public.visibility_access(auth.uid(),s.visibility,s.created_by)
+ and r.email ~ '^[^[:space:]@,;<>]+@[^[:space:]@,;<>]+\.[^[:space:]@,;<>]+$'
  and (s.visibility='public' or exists(select 1 from public.user_profiles p where lower(trim(p.email))=lower(trim(r.email)) and public.visibility_access(p.id,s.visibility,s.created_by)));
 $$;
 -- Audit: the only legacy SECURITY DEFINER function in tracked SQL was is_admin_user(uuid).

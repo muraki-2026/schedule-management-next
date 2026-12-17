@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { validNotificationRequest } from '@/lib/visibility';
 
 export async function POST(req: NextRequest) {
+  const results: { ok: boolean; delivery: string; logSaved: boolean }[] = [];
   const fail = (status: number, error: string) => NextResponse.json({ error }, { status });
   try {
     const authorization = req.headers.get('authorization');
@@ -13,7 +14,8 @@ export async function POST(req: NextRequest) {
     const db = createClient(url, key, { global: { headers: { Authorization: authorization } }, auth: { persistSession: false, autoRefreshToken: false } });
     const { data: auth, error: authError } = await db.auth.getUser(authorization.slice(7));
     if (authError || !auth.user) return fail(401, '認証できません。');
-    const body: unknown = await req.json();
+    let body: unknown;
+    try { body = await req.json(); } catch { return fail(400, 'JSONが不正です。'); }
     if (!validNotificationRequest(body)) return fail(400, 'scheduleId のみ指定してください。');
     const version = await db.rpc('visibility_schema_version');
     if (version.error || version.data !== 1) return fail(503, '公開範囲の移行が必要です。');
@@ -38,17 +40,45 @@ export async function POST(req: NextRequest) {
       line('場所', name(schedule.place, schedule.place_text), 'place','place_text'), line('メモ', schedule.memo || '', 'memo') ].join('\n');
     const apiKey = process.env.RESEND_API_KEY, from = process.env.EMAIL_FROM;
     if (!apiKey || !from) return fail(503, 'メール設定がありません。');
-    const results = [];
+    // A dedicated server-only JWT has EXECUTE on two logging RPCs, no table access.
+    const writerToken = process.env.SCHEDULE_LOG_WRITER_JWT;
+    if (!writerToken) return fail(503, "通知履歴のサーバー設定がありません。送信していません。");
+    const logger = createClient(url, key, { global: { headers: { Authorization: 'Bearer ' + writerToken } }, auth: { persistSession: false, autoRefreshToken: false } });
+    const stop = (status: number, error: string) => NextResponse.json({ error, results }, { status });
+    const finish = async (id: string, outcome: string) => {
+      try { const saved = await logger.rpc('finish_schedule_email_log', { log_uuid: id, outcome }); return !saved.error && saved.data === true; }
+      catch { return false; }
+    };
     for (const recipient of recipients.data as { id: string; name: string; email: string }[]) {
       // Recheck immediately before each send: membership/visibility may have changed.
       const fresh = await db.rpc('schedule_notification_recipients', { schedule_uuid: body.scheduleId });
       const current = await db.from('schedules').select('*').eq('id', body.scheduleId).single();
-      if (fresh.error || current.error || JSON.stringify(current.data) !== JSON.stringify(schedule) || !fresh.data?.some((r: { id: string; email: string }) => r.id === recipient.id && r.email === recipient.email)) return fail(409, '予定または権限が変更されました。再確認してください。');
+      if (fresh.error || current.error || JSON.stringify(current.data) !== JSON.stringify(schedule) || !fresh.data?.some((r: { id: string; email: string }) => r.id === recipient.id && r.email === recipient.email)) return stop(409, "予定または権限が変更されました。一部送信済みの場合があります。自動再送しないでください。");
+      // Persist intent BEFORE the external side effect. No client-provided mail content is accepted.
+      let logId: string;
+      try {
+        const prepared = await logger.rpc('begin_schedule_email_log', { actor: auth.user.id, schedule_snapshot: schedule, recipient_uuid: recipient.id, recipient_address: recipient.email, mail_subject: subject, mail_body: text });
+        if (prepared.error || typeof prepared.data !== 'string') return stop(503, "通知履歴を保存できません。残りの宛先には送信していません。");
+        logId = prepared.data;
+      } catch { return stop(503, "通知履歴を保存できません。残りの宛先には送信していません。"); }
+      // Recheck after logging too, before releasing any content to the mail provider.
+      const latest = await db.rpc('schedule_notification_recipients', { schedule_uuid: body.scheduleId });
+      const latestSchedule = await db.from('schedules').select('*').eq('id', body.scheduleId).single();
+      if (latest.error || latestSchedule.error || JSON.stringify(latestSchedule.data) !== JSON.stringify(schedule) || !latest.data?.some((r: { id: string; email: string }) => r.id === recipient.id && r.email === recipient.email)) {
+        const logSaved = await finish(logId, 'cancelled');
+        results.push({ ok: false, delivery: 'cancelled', logSaved });
+        return stop(409, "予定または権限が変更されたため中止しました。自動再送しないでください。");
+      }
+      let delivery: 'sent' | 'error' | 'unknown';
       try {
         const response = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from, to: [recipient.email], subject, text }) });
-        results.push({ recipient, ok: response.ok, error: response.ok ? null : 'メールサービスで送信に失敗しました。' });
-      } catch { results.push({ recipient, ok: false, error: 'メールサービスに接続できません。' }); }
+        delivery = response.ok ? 'sent' : 'error';
+      } catch { delivery = 'unknown'; }
+      const logSaved = await finish(logId, delivery);
+      results.push({ ok: delivery === 'sent', delivery, logSaved });
+      if (!logSaved) return stop(503, "送信処理後の履歴更新に失敗しました。再送せず管理者に確認してください。");
+      if (delivery === 'unknown') return stop(502, "メールサービスの応答を確認できません。送信済みの可能性があるため再送せず管理者に確認してください。");
     }
     return NextResponse.json({ results });
-  } catch { return fail(400, 'リクエストを処理できません。'); }
+  } catch { return NextResponse.json({ error: '処理結果を確認できません。自動再送せず管理者に確認してください。', results }, { status: 503 }); }
 }
