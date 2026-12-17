@@ -2,7 +2,7 @@
 
 ## 現在地
 
-追加資料の関数・トリガー審査は完了。サーバー専用 service-role 資格情報の使用も承認済みです。ただし **Vercel Production の `SUPABASE_SERVICE_ROLE_KEY` 設定完了は未確認**。値をチャットに貼る必要はありません。こちらから鍵の取得・設定・本番SQL・push・デプロイ・メール送信はしていません。
+2026-12-17: Productionの `SUPABASE_SERVICE_ROLE_KEY` 設定とProduction URLのVercel認証画面はユーザー確認済み。実バックアップを使ったアプリ範囲のローカル復元・SQL 3本・所属5件・合成権限テストは成功。ただしSupabase全体の完全復元ではなく、旧deployment固有URLの遮断とHostedスモークテストは未確認です。詳細と安全なHEAD確認手順は [実復元レポート](visibility-restore-rehearsal-2026-12-17-ja.md) を参照。本番SQL・push・deploy・メール送信は未実施。
 
 ## 設定完了後の実施順序
 

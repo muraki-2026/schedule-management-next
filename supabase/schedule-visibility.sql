@@ -5,6 +5,8 @@ begin;
 
 -- Preserve the reviewed Auth signup trigger, not a name-only SECURITY DEFINER allowlist.
 -- Only CRLF and surrounding whitespace are normalized. Any body edit requires review.
+-- Also accept the exact 2026-12-17 backup body SHA256: executable tokens match the
+-- reviewed export; only comments/whitespace differ. No dump/function body is copied.
 do $review$
 declare f record;
 begin
@@ -14,7 +16,7 @@ begin
   if f.prorettype <> 'trigger'::regtype or f.pronargs <> 0 or f.prokind <> 'f'
      or f.lanname <> 'plpgsql' or not f.prosecdef
      or (f.proconfig is not null and f.proconfig <> array['search_path=""']::text[])
-     or btrim(replace(f.prosrc, E'\r\n', E'\n'), E' \t\n\r') <> ($expected$begin
+     or (btrim(replace(f.prosrc, E'\r\n', E'\n'), E' \t\n\r') <> ($expected$begin
   insert into public.profiles (id, email, is_admin)
   values (
     new.id,$expected$ || E' \n' || $expected$    new.email,
@@ -22,7 +24,7 @@ begin
     case when new.email = 'umeta-t@murakigumi.co.jp' then true else false end
   );
   return new;
-end;$expected$) then
+end;$expected$) and encode(sha256(convert_to(btrim(replace(f.prosrc, E'\r\n', E'\n'), E' \t\n\r'), 'UTF8')), 'hex') <> '9fbf54c8c8dfad0cbc02668b47fd7cd91eeefb89b3277100d0ea2235e0a38d28') then
    raise exception 'Review changed signup function: public.handle_new_user()';
   end if;
   if (select count(*) from pg_trigger where tgfoid=f.oid and not tgisinternal) <> 1
