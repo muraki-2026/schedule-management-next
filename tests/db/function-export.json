@@ -1,0 +1,71 @@
+[
+    {
+        "section":  "functions",
+        "details":  {
+                        "schema_name":  "public",
+                        "signature":  "handle_new_user()",
+                        "definition":  "CREATE OR REPLACE FUNCTION public.handle_new_user()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nbegin\r\n  insert into public.profiles (id, email, is_admin)\r\n  values (\r\n    new.id, \r\n    new.email,\r\n    -- ⚠️【重要】管理者にしたいメールアドレスをここで指定\r\n    case when new.email = \u0027umeta-t@murakigumi.co.jp\u0027 then true else false end\r\n  );\r\n  return new;\r\nend;\r\n$function$\n"
+                    }
+    },
+    {
+        "section":  "functions",
+        "details":  {
+                        "schema_name":  "public",
+                        "signature":  "is_admin_user(uuid)",
+                        "definition":  "CREATE OR REPLACE FUNCTION public.is_admin_user(uid uuid)\n RETURNS boolean\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027\nAS $function$\r\n  select exists (\r\n    select 1\r\n    from public.user_profiles p\r\n    where p.id = uid\r\n      and p.role = \u0027管理者\u0027\r\n      and p.active = true\r\n  );\r\n$function$\n"
+                    }
+    },
+    {
+        "section":  "auth_triggers",
+        "details":  {
+                        "tgname":  "on_auth_user_created",
+                        "trigger_definition":  "CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user()",
+                        "function_signature":  "handle_new_user()"
+                    }
+    },
+    {
+        "section":  "profiles_columns",
+        "details":  {
+                        "column_name":  "id",
+                        "data_type":  "uuid",
+                        "is_nullable":  "NO",
+                        "column_default":  null
+                    }
+    },
+    {
+        "section":  "profiles_columns",
+        "details":  {
+                        "column_name":  "email",
+                        "data_type":  "text",
+                        "is_nullable":  "YES",
+                        "column_default":  null
+                    }
+    },
+    {
+        "section":  "profiles_columns",
+        "details":  {
+                        "column_name":  "is_admin",
+                        "data_type":  "boolean",
+                        "is_nullable":  "YES",
+                        "column_default":  "false"
+                    }
+    },
+    {
+        "section":  "profiles_constraints",
+        "details":  {
+                        "relrowsecurity":  true,
+                        "relforcerowsecurity":  false,
+                        "conname":  "profiles_id_fkey",
+                        "definition":  "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+                    }
+    },
+    {
+        "section":  "profiles_constraints",
+        "details":  {
+                        "relrowsecurity":  true,
+                        "relforcerowsecurity":  false,
+                        "conname":  "profiles_pkey",
+                        "definition":  "PRIMARY KEY (id)"
+                    }
+    }
+]

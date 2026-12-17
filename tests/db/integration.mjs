@@ -19,21 +19,40 @@ try {
  await sql('alter table auth.users add primary key(id);');
  for(const c of rows('constraints_rls').sort((a,b)=>(a.contype==='f')-(b.contype==='f')))await sql(`alter table public.${quote(c.table_name)} add constraint ${quote(c.conname)} ${c.constraint_definition}`);
  for(const t of new Set(rows('constraints_rls').filter(c=>c.relrowsecurity).map(c=>c.table_name)))await sql(`alter table public.${quote(t)} enable row level security`);
- await sql(`create function public.is_admin_user(uuid) returns boolean language sql security definer as $$select false$$;
- create function public.handle_new_user() returns trigger language plpgsql security definer as $$begin return new; end$$;`);
- // profiles definition was NOT supplied: grants-only stub, untouched by migrations.
- await sql('create table public.profiles(synthetic_marker text);');
+ const functions=JSON.parse(fs.readFileSync(new URL('./function-export.json',import.meta.url),'utf8'));
+ const signup=functions.find(e=>e.section==='functions'&&e.details.signature==='handle_new_user()').details.definition;
+ await sql('create table public.profiles(id uuid primary key references auth.users(id) on delete cascade,email text,is_admin boolean default false); alter table public.profiles enable row level security;');
+ for(const f of functions.filter(e=>e.section==='functions'))await sql(f.details.definition);
+ for(const f of functions.filter(e=>e.section==='auth_triggers'))await sql(f.details.trigger_definition);
+ // Existing data must survive migrations; use the reviewed legacy admin branch too.
+ await db.query('insert into auth.users(id,email) values($1,$2)',[uid(90),'umeta-t@murakigumi.co.jp']);
  for(const g of rows('grants'))await sql(`grant ${g.privilege_type} on ${g.table_schema}.${quote(g.table_name)} to ${g.grantee}`);
  for(const p of rows('policies'))await sql(`create policy ${quote(p.policyname)} on public.${quote(p.tablename)} for ${p.cmd} to ${p.roles.join(',')}${p.qual?' using ('+p.qual+')':''}${p.with_check?' with check ('+p.with_check+')':''}`);
  const migration=fs.readFileSync(new URL('../../supabase/schedule-visibility.sql',import.meta.url),'utf8');
- await denied(migration,/Review unexpected SECURITY DEFINER: handle_new_user/);await sql('rollback');
+ // Same name with a changed body must NOT pass; transaction rolls back all migration DDL.
+ await sql("create or replace function public.handle_new_user() returns trigger language plpgsql security definer as $$begin return new; end$$");
+ await denied(migration,/Review changed signup function/);await sql('rollback');
  assert.equal((await db.query("select count(*)::int n from information_schema.columns where table_name='schedules' and column_name='visibility'")).rows[0].n,0);checks++;
- // Test-only removal of known FAKE placeholder, NEVER a production recommendation.
- await sql('drop function public.handle_new_user();');
+ await sql(signup);
+ await sql('alter table auth.users disable trigger on_auth_user_created');
+ await denied(migration,/Review changed signup trigger binding/);await sql('rollback');
+ await sql('alter table auth.users enable trigger on_auth_user_created');
+ await sql('create function public.unreviewed_rpc() returns boolean language sql security definer as $$select true$$');
+ await denied(migration,/Review unexpected SECURITY DEFINER: unreviewed_rpc/);await sql('rollback');
+ await sql('drop function public.unreviewed_rpc()'); // test-only adversarial fixture
  await sql(migration);
  await sql(fs.readFileSync(new URL('../../supabase/schedule-notification-logging.sql',import.meta.url),'utf8'));
  await sql(migration); // rerun remains safe after restricted logging functions exist
+ // A non-owner Auth-like role can still fire the pre-existing trigger without RPC EXECUTE.
+ await sql('create role auth_signup_test; grant usage on schema auth to auth_signup_test; grant insert on auth.users to auth_signup_test; set role auth_signup_test;');
  for(let n=1;n<=5;n++)await db.query('insert into auth.users(id,email) values($1,$2)',[uid(n),`user${n}@example.test`]);
+ await sql('reset role');
+ assert.equal((await db.query("select has_function_privilege('auth_signup_test','public.handle_new_user()','execute') ok")).rows[0].ok,false);checks++;
+ assert.equal((await db.query("select count(*)::int n from public.profiles")).rows[0].n,6);checks++;
+ assert.equal((await db.query("select is_admin from public.profiles where id='"+uid(90)+"'")).rows[0].is_admin,true);checks++;
+ assert.equal((await db.query("select is_admin from public.profiles where id='"+uid(1)+"'")).rows[0].is_admin,false);checks++;
+ assert.deepEqual((await db.query("select proconfig from pg_proc where oid='public.handle_new_user()'::regprocedure")).rows[0].proconfig,['search_path=""']);checks++;
+ for(const role of ['anon','authenticated']){assert.equal((await db.query("select has_function_privilege($1,'public.handle_new_user()','execute') ok",[role])).rows[0].ok,false);checks++;}
  for(let n=1;n<=5;n++)await db.query('insert into public.user_profiles(id,email,role,active) values($1,$2,$3,$4)',[uid(n),`user${n}@example.test`,n===4?'管理者':'一般',n!==5]);
  await sql(`insert into public.visibility_memberships values('${uid(2)}','soumu'),('${uid(3)}','executives');`);
  await sql(`select set_config('request.jwt.claim.sub','${uid(1)}',false)`);
@@ -62,5 +81,5 @@ try {
  assert.equal((await db.query('select public.finish_schedule_email_log($1,$2) ok',[log,'error'])).rows[0].ok,false);checks++;
  for(const n of [1,2,3,5,4]){await as(n);assert.equal((await db.query('select count(*)::int n from public.schedule_email_logs')).rows[0].n,n===4?1:0);checks++;}
  await as(null,'anon');await denied('select * from public.schedules',/permission denied/);
- console.log(`PASS: ${checks} isolated PostgreSQL assertions; real-shape unknown signup function intentionally blocks deployment. Not hosted Supabase verification.`);
+ console.log(`PASS: ${checks} isolated PostgreSQL assertions; reviewed signup trigger preserved and changed definitions rejected. Not hosted Supabase verification.`);
 }finally{await db.close();}

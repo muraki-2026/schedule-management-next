@@ -1,32 +1,32 @@
-# 実スキーマ照合・リリース条件（2026-12-17）
+# 実スキーマ照合・最終レビュー（2026-12-17）
 
-## 結論：ローカル実装のみ。本番適用は保留
+## 状態
 
-提供された `section,details.txt` 全件を照合しました。本番DB・メール・環境変数・デプロイ・push は変更していません。
+ローカル修正・検証完了。本番DB/環境変数/デプロイ/push/メール送信は未実施。サーバー専用service-roleの利用は承認済みですが、Vercel Productionの `SUPABASE_SERVICE_ROLE_KEY` 設定完了は未確認です。秘密値の参照・表示はしていません。追加メタデータ提出は現時点では不要です。実施順序は [導入手順](visibility-rollout-ja.md) に集約しました。
 
-- `user_profiles.department_id` は text、`departments.id` は uuid。候補3本のSQLはこの列を結合・型変換しないため対応可能。古い schema/repair SQL は再実行しません。
-- `user_profiles` に updated_at と auth.users FK がない構成も維持します。`schedules.created_by` は uuid、user_profiles FK があり対応しています。
-- schedules の全許可RLS、ログの全員閲覧/INSERT、anon/authenticated の TRUNCATE/TRIGGER 等は visibility 移行対象表で置換・剥奪します。
-- 別表 `profiles` は権限一覧に存在しますが構造が未提供です。無関係な表の変更はしません。
-- `handle_new_user()` は未知の SECURITY DEFINER。リポジトリに実体定義はなく、移行の安全ゲートで **全体がロールバック** されます。名前だけを許可リストに加えたり、未知の関数を削除・権限剥奪して回避しません。
+## 提供資料との照合
 
-## 本番前に必要な2点
+`section,details.txt` の列・制約・RLS・GRANTに加え、`section,details2.txt` の実関数全文、Authトリガー、profiles列・制約を確認しました。後者は `tests/db/function-export.json` に内容を保持しています（ユーザー行・秘密鍵なし）。
 
-1. **追加のサーバー資格情報の利用に明示同意**。`SUPABASE_SERVICE_ROLE_KEY` に Supabase のサーバー secret/service-role credential を安全なホスティング設定で配置する方式を提案します。今回取得・参照・設定していません。チャットへの貼付は不要です。この資格情報自体には広範な RLS バイパス権限があり、最小権限の資格情報ではありません。専用サーバーモジュールが公開する能力を2つのログRPCに限定しても、漏洩・サーバー侵害時のリスクは残ります。`NEXT_PUBLIC` やブラウザへ絶対に置きません。同意されない場合はリリースを保留し、独立した信頼済みログ記録方式を別途設計します。ブラウザからログ本文/結果を書けるようにはしません。
-2. **限定した関数・トリガー定義の確認**。`supabase/visibility-function-review-readonly.sql` は handle_new_user / is_admin_user と auth.users の関連トリガー、profiles の構造・ポリシーのみを返す読み取り専用SQLです。個人の行や鍵は取得しません。サインアップ経由の権限昇格や profiles 依存を確認してから、対象を限定した追加対応を決めます。現在のSQLをそのまま本番で実行しないでください。
+- `handle_new_user()` は引数なし、RETURNS trigger、plpgsql、SECURITY DEFINER。`public.profiles(id,email,is_admin)` にNEW.id/NEW.emailと特定メール一致時の真偽値を挿入し、NEWを返します。`on_auth_user_created` はauth.usersのAFTER INSERT・FOR EACH ROWで、この関数を実行します。
+- 移行の事前ゲートは型・引数・言語・SECURITY DEFINER・関数設定と**本体全文**を照合します。CRLFと前後空白だけを正規化し、コメントやSQL内容は削りません。同名でも本体変更は拒否。トリガーは接続先・件数・イベント・有効状態・引数・WHEN条件を確認します。
+- 合致時だけ `search_path=''` に固定し、PUBLIC/anon/authenticated の直接EXECUTEを剥奪。関数本体・所有者・既存Authトリガーは維持します。一般SECURITY DEFINER監査から名前を除外せず、別の未審査RPCは引き続き停止します。継承されたEXECUTEが残っても監査で停止します。
+- `public.profiles` はuuid PK/FK(auth.users)、email text、is_admin boolean、RLS有効、提供範囲にpolicyなし。**この別テーブルや既存行は変更・削除しません。** 既存の特定メールis_admin処理も今回変更しません。公開範囲の管理者判定には別の `user_profiles.role/active` を使います。
+- `is_admin_user(uid uuid)` の実定義もfixtureとして使用。移行後はactiveな「管理者」を判定し、空search_pathと修飾済みテーブル名で保護します。
+- `user_profiles.department_id` はtext、departments.idはuuid。今回の3本はその型を変更しません。user_profilesにupdated_at/Auth FKがない構造も維持。既存の利用者マスタ新規保存修正はそのままです。
 
-## ログ・通知方式
+## 資格情報・ログ
 
-独自JWT発行、専用NOLOGIN writer role、署名秘密の取得は廃止しました。呼び出し元は独立したユーザーJWTクライアントで getUser、active、schema version、RLS予定取得、保存済み宛先を検証します。特権クライアントは読み取りに使いません。送信前後の再確認、pending の先行保存、sent/error/unknown/cancelled の確定、保存失敗時の停止は維持します。
+実装はSupabaseの既存service-role資格情報をサーバー専用モジュールに閉じ込め、公開する機能をbegin/finishの2つのログRPCに限定しています。これは資格情報自体が最小権限という意味ではありません。漏洩時には広範囲のRLSバイパス権限があるため、ブラウザ・NEXT_PUBLIC・チャット・ログに置かないでください。
 
-ログRPCは PUBLIC/anon/authenticated に公開せず service_role のみ EXECUTE を付与します（DB所有者・superuserの管理権限は別）。begin RPCもactorのアクセス、予定snapshot、宛先を再検証します。メール送信とDB更新は単一トランザクションではないため、pending/unknown の手動照合、レート制限・二重送信対策は引き続き運用上の課題です。
+認証、active検査、schema version、予定・宛先の読み取りは独立したユーザーJWTクライアントです。ログRPCはPUBLIC/anon/authenticatedから実行不可で、service_roleのみ許可（DB所有者などの管理権限は別）。actor・snapshot・宛先をDBでも再確認します。送信前pending保存と送信後sent/error/unknown/cancelled確定、保存失敗時の停止を維持します。メール送信とDB更新は単一トランザクションではありません。unknown/pending照合・レート制限・重複送信対策は運用上の残課題です。
 
-## 検証範囲
+## 実際の検証と限界
 
-`tests/db` は別依存の PGlite（PostgreSQL WASM）です。提供メタデータの列・制約・RLS・grantを再構築し、個人データなしの合成ユーザーで移行と権限を実行検証します。auth関数/未知のsignup関数は明示したダミーであり、profiles は構造不明のスタブです。まず未知関数ゲートのロールバックを検証し、その **テスト用ダミーのみ** を除いて残りを検証します。本番の関数削除手順ではありません。Hosted Supabase の Auth/gateway/PostgREST と同一環境だとは主張しません。
+- Nodeユニット/APIモックテスト: 37件成功（利用者マスタ新規/既存保存を含む）。
+- PGliteの実PostgreSQL: 38項目成功。 実エクスポートの関数・Authトリガー・profilesを復元し、移行/ログ/再実行、RLS、権限、改変関数拒否、無効トリガー拒否、未知RPC拒否を検証。既存profiles行を保持し、直接EXECUTEのない非所有者Auth相当ロールからのINSERTでもsignup処理が動くことを確認。
+- TypeScript `--noEmit`、Next.js 16.3.3 webpack production build成功。workspace側lockfile警告あり。ビルドはフレームワークが既存.env.localを通常ロードしますが、値の表示・取得・変更はしていません。
 
-実行: `npm ci --include=dev --prefix tests/db` → `node tests/db/integration.mjs`。通常の `npm test` はAPIモック/ロジックテストです。ローカルビルド成功だけで本番安全性・実メール配送を証明できません。
+PGliteはHosted Supabaseそのものではありません。auth.uidはセッション設定のモック、auth.usersは提供列＋合成PK、Auth相当ロールは試験専用です。HostedのAuth登録、JWT/gateway/PostgREST、実際のロール継承、Data API露出、実メール送信、Vercel資格情報設定は未検証。承認済み5名membership SQLは静的検証のみで、実アカウントへの適用はまだです。
 
-5名の承認済み所属SQLは追加のみ、既存管理者を維持します。渡邉さんの再登録は不要です。適用候補順序は visibility → logging → approved memberships。ただし上記ブロッカー解消・ステージング検証・承認後に限ります。
-
-実行結果: Nodeテスト37件成功、分離PostgreSQL29項目成功、TypeScript noEmit成功、Next.js 16.3.3 webpack production build成功。ビルドは既存envをフレームワーク内部で読み込みますが、値の表示・取得・変更や実メール送信はしていません。workspace上位lockfile警告あり。
+本番前に旧送信APIを保護する必要があります。新版を先に一般公開しない・旧APIを無防備に戻さない条件を含め、導入手順に従ってください。

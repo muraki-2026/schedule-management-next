@@ -1,8 +1,41 @@
--- DEPLOYMENT BLOCKER: supplied schema has unknown public.handle_new_user() SECURITY DEFINER.
--- Review visibility-function-review-readonly.sql results first; do not bypass the audit below.
+-- Reviewed signup definition: section,details2.txt. Exact-body/trigger gate below fails closed.
 -- Apply after legacy setup, before logging/memberships, in a maintenance window.
 -- Never rerun legacy policy scripts afterwards.
 begin;
+
+-- Preserve the reviewed Auth signup trigger, not a name-only SECURITY DEFINER allowlist.
+-- Only CRLF and surrounding whitespace are normalized. Any body edit requires review.
+do $review$
+declare f record;
+begin
+ if to_regprocedure('public.handle_new_user()') is not null then
+  select p.*, l.lanname into f from pg_proc p join pg_language l on l.oid=p.prolang
+   where p.oid='public.handle_new_user()'::regprocedure;
+  if f.prorettype <> 'trigger'::regtype or f.pronargs <> 0 or f.prokind <> 'f'
+     or f.lanname <> 'plpgsql' or not f.prosecdef
+     or (f.proconfig is not null and f.proconfig <> array['search_path=""']::text[])
+     or btrim(replace(f.prosrc, E'\r\n', E'\n'), E' \t\n\r') <> ($expected$begin
+  insert into public.profiles (id, email, is_admin)
+  values (
+    new.id,$expected$ || E' \n' || $expected$    new.email,
+    -- ⚠️【重要】管理者にしたいメールアドレスをここで指定
+    case when new.email = 'umeta-t@murakigumi.co.jp' then true else false end
+  );
+  return new;
+end;$expected$) then
+   raise exception 'Review changed signup function: public.handle_new_user()';
+  end if;
+  if (select count(*) from pg_trigger where tgfoid=f.oid and not tgisinternal) <> 1
+     or not exists(select 1 from pg_trigger where tgfoid=f.oid and not tgisinternal
+       and tgrelid='auth.users'::regclass and tgname='on_auth_user_created'
+       and tgtype=5 and tgenabled='O' and tgnargs=0 and tgqual is null) then
+   raise exception 'Review changed signup trigger binding';
+  end if;
+  alter function public.handle_new_user() set search_path = '';
+  revoke all on function public.handle_new_user() from public,anon,authenticated;
+  -- The existing trigger remains attached/enabled. Its owner and body are unchanged.
+ end if;
+end $review$;
 alter table public.schedules add column if not exists visibility text not null default 'public' check (visibility in ('public','soumu','executives','private'));
 -- Existing columns are not validated by ADD COLUMN IF NOT EXISTS: enforce invariants too.
 alter table public.schedules alter column visibility set default 'public';
@@ -80,7 +113,7 @@ returns table(id uuid,name text,email text) language sql stable security definer
  and r.email ~ '^[^[:space:]@,;<>]+@[^[:space:]@,;<>]+\.[^[:space:]@,;<>]+$'
  and (s.visibility='public' or exists(select 1 from public.user_profiles p where lower(trim(p.email))=lower(trim(r.email)) and public.visibility_access(p.id,s.visibility,s.created_by)));
 $$;
--- Audit: the only legacy SECURITY DEFINER function in tracked SQL was is_admin_user(uuid).
+-- Audit includes the reviewed signup function: revoked direct browser execution must stay revoked.
 -- Abort if an unexpected callable SECURITY DEFINER exists; review it before deployment.
 do $$ declare r record; begin
  for r in select p.oid::regprocedure as signature from pg_proc p join pg_namespace n on n.oid=p.pronamespace
