@@ -1,0 +1,10 @@
+{
+  "name": "schedule-visibility-db-tests",
+  "private": true,
+  "scripts": {
+    "test": "node integration.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
+}

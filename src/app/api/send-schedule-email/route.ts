@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { createScheduleLogger } from '@/lib/schedule-log-server';
 import { validNotificationRequest } from '@/lib/visibility';
 
 export async function POST(req: NextRequest) {
@@ -40,13 +41,12 @@ export async function POST(req: NextRequest) {
       line('場所', name(schedule.place, schedule.place_text), 'place','place_text'), line('メモ', schedule.memo || '', 'memo') ].join('\n');
     const apiKey = process.env.RESEND_API_KEY, from = process.env.EMAIL_FROM;
     if (!apiKey || !from) return fail(503, 'メール設定がありません。');
-    // A dedicated server-only JWT has EXECUTE on two logging RPCs, no table access.
-    const writerToken = process.env.SCHEDULE_LOG_WRITER_JWT;
-    if (!writerToken) return fail(503, "通知履歴のサーバー設定がありません。送信していません。");
-    const logger = createClient(url, key, { global: { headers: { Authorization: 'Bearer ' + writerToken } }, auth: { persistSession: false, autoRefreshToken: false } });
+    // Independent user-scoped authorization above remains mandatory.
+    const logger = createScheduleLogger(url);
+    if (!logger) return fail(503, 'Server logging is not configured; no mail was sent.');
     const stop = (status: number, error: string) => NextResponse.json({ error, results }, { status });
     const finish = async (id: string, outcome: string) => {
-      try { const saved = await logger.rpc('finish_schedule_email_log', { log_uuid: id, outcome }); return !saved.error && saved.data === true; }
+      try { const saved = await logger.finish(id, outcome); return !saved.error && saved.data === true; }
       catch { return false; }
     };
     for (const recipient of recipients.data as { id: string; name: string; email: string }[]) {
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
       // Persist intent BEFORE the external side effect. No client-provided mail content is accepted.
       let logId: string;
       try {
-        const prepared = await logger.rpc('begin_schedule_email_log', { actor: auth.user.id, schedule_snapshot: schedule, recipient_uuid: recipient.id, recipient_address: recipient.email, mail_subject: subject, mail_body: text });
+        const prepared = await logger.begin({ actor: auth.user.id, schedule_snapshot: schedule, recipient_uuid: recipient.id, recipient_address: recipient.email, mail_subject: subject, mail_body: text });
         if (prepared.error || typeof prepared.data !== 'string') return stop(503, "通知履歴を保存できません。残りの宛先には送信していません。");
         logId = prepared.data;
       } catch { return stop(503, "通知履歴を保存できません。残りの宛先には送信していません。"); }

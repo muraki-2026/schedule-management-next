@@ -1,0 +1,2727 @@
+[
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "auth",
+   "table_name": "users",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "auth",
+   "table_name": "users",
+   "column_name": "email",
+   "data_type": "character varying",
+   "udt_schema": "pg_catalog",
+   "udt_name": "varchar",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "auth",
+   "table_name": "users",
+   "column_name": "banned_until",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "auth",
+   "table_name": "users",
+   "column_name": "deleted_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "departments",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "departments",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "departments",
+   "column_name": "memo",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "departments",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "departments",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "column_name": "group_id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "column_name": "recipient_id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "column_name": "active",
+   "data_type": "boolean",
+   "udt_schema": "pg_catalog",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "true"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "column_name": "sort_order",
+   "data_type": "integer",
+   "udt_schema": "pg_catalog",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "0"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "column_name": "email",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "column_name": "active",
+   "data_type": "boolean",
+   "udt_schema": "pg_catalog",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "true"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "column_name": "sort_order",
+   "data_type": "integer",
+   "udt_schema": "pg_catalog",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "0"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "column_name": "code",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "column_name": "description",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_items",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_items",
+   "column_name": "master_definition_id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_items",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_items",
+   "column_name": "value",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_items",
+   "column_name": "sort_order",
+   "data_type": "integer",
+   "udt_schema": "pg_catalog",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "0"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_items",
+   "column_name": "active",
+   "data_type": "boolean",
+   "udt_schema": "pg_catalog",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "true"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_items",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "master_items",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "schedule_id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "recipient_name",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "recipient_email",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "subject",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "body",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "status",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'pending'::text"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "error_message",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "sent_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "title",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "schedule_date",
+   "data_type": "date",
+   "udt_schema": "pg_catalog",
+   "udt_name": "date",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "start_time",
+   "data_type": "time without time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "time",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "end_time",
+   "data_type": "time without time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "time",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "owner_id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "place",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "memo",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "status",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'planned'::text"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "created_by",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_schema": "pg_catalog",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "schedule_type_id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "assignee_id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "schedule_type_text",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "assignee_text",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "schedules",
+   "column_name": "place_text",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_schema": "pg_catalog",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "column_name": "email",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "column_name": "department_id",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "column_name": "role",
+   "data_type": "text",
+   "udt_schema": "pg_catalog",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  }
+ },
+ {
+  "section": "columns",
+  "details": {
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "column_name": "active",
+   "data_type": "boolean",
+   "udt_schema": "pg_catalog",
+   "udt_name": "bool",
+   "is_nullable": "YES",
+   "column_default": "true"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "departments",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "departments_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "email_group_members",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "email_group_members_group_id_fkey",
+   "contype": "f",
+   "constraint_definition": "FOREIGN KEY (group_id) REFERENCES email_groups(id) ON DELETE CASCADE"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "email_group_members",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "email_group_members_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (group_id, recipient_id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "email_group_members",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "email_group_members_recipient_id_fkey",
+   "contype": "f",
+   "constraint_definition": "FOREIGN KEY (recipient_id) REFERENCES email_recipients(id) ON DELETE CASCADE"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "email_groups",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "email_groups_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "email_recipients",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "email_recipients_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "master_definitions",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "master_definitions_code_key",
+   "contype": "u",
+   "constraint_definition": "UNIQUE (code)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "master_definitions",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "master_definitions_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "master_items",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "master_items_master_definition_id_fkey",
+   "contype": "f",
+   "constraint_definition": "FOREIGN KEY (master_definition_id) REFERENCES master_definitions(id) ON DELETE CASCADE"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "master_items",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "master_items_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "schedule_email_logs",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "schedule_email_logs_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "schedule_email_logs",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "schedule_email_logs_schedule_id_fkey",
+   "contype": "f",
+   "constraint_definition": "FOREIGN KEY (schedule_id) REFERENCES schedules(id) ON DELETE SET NULL"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "schedules",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "schedules_assignee_id_fkey",
+   "contype": "f",
+   "constraint_definition": "FOREIGN KEY (assignee_id) REFERENCES master_items(id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "schedules",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "schedules_created_by_fkey",
+   "contype": "f",
+   "constraint_definition": "FOREIGN KEY (created_by) REFERENCES user_profiles(id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "schedules",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "schedules_owner_id_fkey",
+   "contype": "f",
+   "constraint_definition": "FOREIGN KEY (owner_id) REFERENCES user_profiles(id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "schedules",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "schedules_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "schedules",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "schedules_schedule_type_id_fkey",
+   "contype": "f",
+   "constraint_definition": "FOREIGN KEY (schedule_type_id) REFERENCES master_items(id)"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "schedules",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "schedules_status_check",
+   "contype": "c",
+   "constraint_definition": "CHECK ((status = ANY (ARRAY['planned'::text, 'done'::text, 'cancelled'::text])))"
+  }
+ },
+ {
+  "section": "constraints_rls",
+  "details": {
+   "schema_name": "public",
+   "table_name": "user_profiles",
+   "relrowsecurity": true,
+   "relforcerowsecurity": false,
+   "conname": "user_profiles_pkey",
+   "contype": "p",
+   "constraint_definition": "PRIMARY KEY (id)"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "departments",
+   "policyname": "admin write departments",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "ALL",
+   "qual": "is_admin_user(auth.uid())",
+   "with_check": "is_admin_user(auth.uid())"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "departments",
+   "policyname": "read departments",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "email_group_members",
+   "policyname": "admin write email group members",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "ALL",
+   "qual": "is_admin_user(auth.uid())",
+   "with_check": "is_admin_user(auth.uid())"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "email_group_members",
+   "policyname": "read email group members",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "email_groups",
+   "policyname": "admin write email groups",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "ALL",
+   "qual": "is_admin_user(auth.uid())",
+   "with_check": "is_admin_user(auth.uid())"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "email_groups",
+   "policyname": "read email groups",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "email_recipients",
+   "policyname": "admin write email recipients",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "ALL",
+   "qual": "is_admin_user(auth.uid())",
+   "with_check": "is_admin_user(auth.uid())"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "email_recipients",
+   "policyname": "read email recipients",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "master_definitions",
+   "policyname": "admin write master definitions",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "ALL",
+   "qual": "is_admin_user(auth.uid())",
+   "with_check": "is_admin_user(auth.uid())"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "master_definitions",
+   "policyname": "read master definitions",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "master_items",
+   "policyname": "admin write master items",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "ALL",
+   "qual": "is_admin_user(auth.uid())",
+   "with_check": "is_admin_user(auth.uid())"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "master_items",
+   "policyname": "read master items",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "schedule_email_logs",
+   "policyname": "authenticated insert email logs",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "INSERT",
+   "qual": null,
+   "with_check": "true"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "schedule_email_logs",
+   "policyname": "read schedule email logs",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "schedules",
+   "policyname": "delete schedules",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "DELETE",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "schedules",
+   "policyname": "insert schedules",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "INSERT",
+   "qual": null,
+   "with_check": "true"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "schedules",
+   "policyname": "read schedules",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "true",
+   "with_check": null
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "schedules",
+   "policyname": "update schedules",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "UPDATE",
+   "qual": "true",
+   "with_check": "true"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "user_profiles",
+   "policyname": "admin write profiles",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "ALL",
+   "qual": "is_admin_user(auth.uid())",
+   "with_check": "is_admin_user(auth.uid())"
+  }
+ },
+ {
+  "section": "policies",
+  "details": {
+   "schemaname": "public",
+   "tablename": "user_profiles",
+   "policyname": "read profiles",
+   "roles": [
+    "authenticated"
+   ],
+   "cmd": "SELECT",
+   "qual": "((id = auth.uid()) OR is_admin_user(auth.uid()))",
+   "with_check": null
+  }
+ },
+ {
+  "section": "functions",
+  "details": {
+   "schema_name": "public",
+   "signature": "handle_new_user()",
+   "prosecdef": true,
+   "anon_execute": true,
+   "authenticated_execute": true
+  }
+ },
+ {
+  "section": "functions",
+  "details": {
+   "schema_name": "public",
+   "signature": "is_admin_user(uuid)",
+   "prosecdef": true,
+   "anon_execute": true,
+   "authenticated_execute": true
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "anon",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "departments",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_group_members",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_groups",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "email_recipients",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_definitions",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "master_items",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "profiles",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedule_email_logs",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "schedules",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "DELETE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "INSERT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "REFERENCES"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "SELECT"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "TRIGGER"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "TRUNCATE"
+  }
+ },
+ {
+  "section": "grants",
+  "details": {
+   "grantee": "authenticated",
+   "table_schema": "public",
+   "table_name": "user_profiles",
+   "privilege_type": "UPDATE"
+  }
+ },
+ {
+  "section": "roles",
+  "details": {
+   "rolname": "authenticator",
+   "rolcanlogin": true,
+   "rolinherit": false,
+   "rolsuper": false,
+   "rolbypassrls": false,
+   "rolcreaterole": false,
+   "rolcreatedb": false,
+   "public_schema_create": false,
+   "public_schema_usage": true
+  }
+ }
+]

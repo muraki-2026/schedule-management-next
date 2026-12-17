@@ -1,4 +1,7 @@
--- Apply LAST, in a maintenance window. Never rerun legacy policy scripts afterwards.
+-- DEPLOYMENT BLOCKER: supplied schema has unknown public.handle_new_user() SECURITY DEFINER.
+-- Review visibility-function-review-readonly.sql results first; do not bypass the audit below.
+-- Apply after legacy setup, before logging/memberships, in a maintenance window.
+-- Never rerun legacy policy scripts afterwards.
 begin;
 alter table public.schedules add column if not exists visibility text not null default 'public' check (visibility in ('public','soumu','executives','private'));
 -- Existing columns are not validated by ADD COLUMN IF NOT EXISTS: enforce invariants too.

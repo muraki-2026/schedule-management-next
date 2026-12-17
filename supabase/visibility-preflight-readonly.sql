@@ -22,7 +22,7 @@ where n.nspname='public' order by signature;
 select event_object_table,trigger_name,action_timing,event_manipulation,action_statement
 from information_schema.triggers where trigger_schema='public' order by event_object_table,trigger_name;
 select grantee,table_schema,table_name,privilege_type from information_schema.table_privileges
-where table_schema='public' and grantee in ('PUBLIC','anon','authenticated','schedule_log_writer')
+where table_schema='public' and grantee in ('PUBLIC','anon','authenticated','service_role')
 order by grantee,table_name,privilege_type;
 select n.nspname as schema_name,c.relname,c.relkind,c.reloptions
 from pg_class c join pg_namespace n on n.oid=c.relnamespace
@@ -30,8 +30,8 @@ where n.nspname='public' and c.relkind in ('v','m','f') order by c.relname;
 select rolname,rolcanlogin,rolinherit,rolsuper,rolbypassrls,rolcreaterole,rolcreatedb,
  has_schema_privilege(oid,'public','CREATE') as public_schema_create,
  has_schema_privilege(oid,'public','USAGE') as public_schema_usage
-from pg_roles where rolname in ('schedule_log_writer','authenticator');
+from pg_roles where rolname in ('service_role','authenticator');
 select parent.rolname as granted_role,member.rolname as member_role
 from pg_auth_members m join pg_roles parent on parent.oid=m.roleid join pg_roles member on member.oid=m.member
-where parent.rolname='schedule_log_writer' or member.rolname in ('schedule_log_writer','authenticated','anon');
+where parent.rolname='service_role' or member.rolname in ('service_role','authenticated','anon');
 commit;

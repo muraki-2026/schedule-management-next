@@ -36,7 +36,7 @@ from information_schema.triggers where trigger_schema='public' order by event_ob
 union all
 select 'grants'::text as section, row_to_json(report_row)::text as details from (
 select grantee,table_schema,table_name,privilege_type from information_schema.table_privileges
-where table_schema='public' and grantee in ('PUBLIC','anon','authenticated','schedule_log_writer')
+where table_schema='public' and grantee in ('PUBLIC','anon','authenticated','service_role')
 order by grantee,table_name,privilege_type
 ) report_row
 union all
@@ -50,11 +50,11 @@ select 'roles'::text as section, row_to_json(report_row)::text as details from (
 select rolname,rolcanlogin,rolinherit,rolsuper,rolbypassrls,rolcreaterole,rolcreatedb,
  has_schema_privilege(oid,'public','CREATE') as public_schema_create,
  has_schema_privilege(oid,'public','USAGE') as public_schema_usage
-from pg_roles where rolname in ('schedule_log_writer','authenticator')
+from pg_roles where rolname in ('service_role','authenticator')
 ) report_row
 union all
 select 'role_memberships'::text as section, row_to_json(report_row)::text as details from (
 select parent.rolname as granted_role,member.rolname as member_role
 from pg_auth_members m join pg_roles parent on parent.oid=m.roleid join pg_roles member on member.oid=m.member
-where parent.rolname='schedule_log_writer' or member.rolname in ('schedule_log_writer','authenticated','anon')
+where parent.rolname='service_role' or member.rolname in ('service_role','authenticated','anon')
 ) report_row;
